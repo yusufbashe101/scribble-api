@@ -1,66 +1,46 @@
 # Scribble API – AWS ECS Fargate Deployment
 
-A containerised REST API deployed on AWS using Docker, Amazon ECS Fargate, Amazon ECR, Terraform and an Application Load Balancer.
+A containerised REST API built with Go and deployed to AWS using Docker, Amazon ECS Fargate, Amazon ECR, Terraform and an Application Load Balancer.
 
-This project demonstrates the deployment of a Go application using Infrastructure as Code, containerisation and AWS cloud infrastructure.
+This project demonstrates practical experience with containerisation, Infrastructure as Code, AWS networking and cloud deployment.
 
 ## Architecture
-![AWS Architecture](architecture.png)
 
-```mermaid
-flowchart TD
-    A[User / Browser] --> B[Application Load Balancer]
-    B --> C[ECS Fargate Service]
-    C --> D[Scribble API Container]
-    D --> E[Go REST API]
-    
-    F[Docker Image] --> G[Amazon ECR]
-    G --> C
-    
-    H[Terraform] --> I[AWS Infrastructure]
-    I --> B
-    I --> C
-    I --> G
-    
-    C --> J[CloudWatch Logs]
-```
+![AWS Architecture](architecture.png)
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| AWS ECS Fargate | Runs the containerised application |
-| Amazon ECR | Stores Docker images |
-| Application Load Balancer | Routes incoming HTTP traffic |
-| Amazon VPC | Provides network isolation |
-| AWS IAM | Manages permissions and access |
-| Terraform | Provisions AWS infrastructure |
-| Docker | Builds and packages the application |
-| GitHub Actions | CI/CD workflow integration |
-| Go | Application development |
+| Go | REST API development |
+| Docker | Application containerisation |
+| AWS ECS Fargate | Running the application |
+| Amazon ECR | Docker image storage |
+| Application Load Balancer | Routing HTTP traffic |
+| Amazon VPC | Cloud networking |
+| Terraform | Infrastructure as Code |
+| AWS IAM | Identity and access management |
 | CloudWatch | Container logging |
+| GitHub Actions | CI/CD workflow integration |
 
 ## Application Features
 
-The API is built using Go and exposes the following endpoints:
-
 | Endpoint | Method | Description |
 |---|---|---|
-| `/` | GET | Returns the API homepage |
-| `/health` | GET | Returns application health status |
-| `/api/notes` | GET | Retrieves notes |
-| `/api/notes` | POST | Creates a note |
+| `/` | GET | API homepage |
+| `/health` | GET | Application health check |
+| `/api/notes` | GET | Retrieve notes |
+| `/api/notes` | POST | Create a note |
 
 ## AWS Infrastructure
 
-The infrastructure is provisioned using Terraform and includes:
+The infrastructure was provisioned using Terraform and includes:
 
-- Custom AWS VPC (`10.0.0.0/16`)
+- Custom VPC (`10.0.0.0/16`)
 - Two public subnets across separate Availability Zones
 - Internet Gateway and public routing
-- Security Groups controlling traffic between the ALB and ECS
-- ECS Cluster running Fargate tasks
-- ECS Task Definition and ECS Service
+- Security Groups controlling ALB and ECS traffic
+- ECS Cluster, Task Definition and Fargate Service
 - Amazon ECR repository
 - Application Load Balancer and Target Group
 - CloudWatch Log Group
@@ -69,35 +49,19 @@ The infrastructure is provisioned using Terraform and includes:
 ## Deployment Process
 
 1. Developed the REST API using Go.
-2. Created a multi-stage Dockerfile to containerise the application.
+2. Created a multi-stage Dockerfile.
 3. Built and tested the Docker image locally.
-4. Created an Amazon ECR repository and pushed the image.
-5. Provisioned the AWS infrastructure using Terraform.
+4. Pushed the image to Amazon ECR.
+5. Provisioned AWS infrastructure using Terraform.
 6. Deployed the application to Amazon ECS Fargate.
-7. Configured an Application Load Balancer to route HTTP traffic to the ECS service.
-8. Verified the deployment using the application's health endpoint.
+7. Configured an Application Load Balancer.
+8. Verified the live application through its health endpoint.
 
-## CI/CD
+## Live Application
 
-A GitHub Actions workflow is included in the repository to integrate GitHub with AWS using OpenID Connect (OIDC).
+**Health endpoint:**
 
-The intended pipeline is to:
-
-- Trigger on pushes to the `main` branch.
-- Authenticate with AWS using OIDC.
-- Build the Docker image.
-- Push the image to Amazon ECR.
-- Update the ECS service with the latest deployment.
-
-The AWS OIDC authentication and fully automated deployment are still being finalised. The current application deployment has been completed and verified manually.
-
-## Health Check
-
-The application is accessible through the AWS Application Load Balancer.
-
-**Live health endpoint:**
-
-http://scribble-alb-952996102.eu-west-1.elb.amazonaws.com/health
+[Open Scribble API Health Check](http://scribble-alb-952996102.eu-west-1.elb.amazonaws.com/health)
 
 Expected response:
 
@@ -107,10 +71,33 @@ Expected response:
 }
 ```
 
+## Deployment Screenshots
+
+### Live API Health Check
+
+![API Health Check](api-health.png)
+
+### ECS Deployment
+
+![ECS Deployment](ecs-deployment.png)
+
+## CI/CD
+
+A GitHub Actions workflow has been created to integrate GitHub with AWS using OpenID Connect (OIDC).
+
+The planned pipeline includes:
+
+- Triggering on pushes to `main`.
+- Authenticating with AWS through OIDC.
+- Building and pushing Docker images to ECR.
+- Updating the ECS service.
+
+**Status:** AWS OIDC authentication and fully automated deployment are still being finalised. The current application deployment was completed manually and successfully verified.
+
 ## Project Structure
 
 ```text
-scribble-project/
+scribble-api/
 │
 ├── app/
 │   ├── Dockerfile
@@ -125,22 +112,26 @@ scribble-project/
 │   └── workflows/
 │       └── deploy.yml
 │
-└── .gitignore
+├── architecture.png
+├── api-health.png
+├── ecs-deployment.png
+├── .gitignore
+└── README.md
 ```
 
 ## Key Outcomes
 
-- Containerised a Go REST API using Docker.
-- Deployed a containerised application to AWS ECS Fargate.
-- Provisioned cloud infrastructure using Terraform.
-- Configured an Application Load Balancer and target group.
-- Published Docker images to Amazon ECR.
-- Configured IAM roles and explored GitHub Actions OIDC authentication.
-- Successfully verified the live application through its AWS load balancer.
+- Containerised and deployed a Go REST API.
+- Provisioned AWS infrastructure using Terraform.
+- Deployed a Fargate application behind an Application Load Balancer.
+- Configured VPC networking, routing and security groups.
+- Managed container images using Amazon ECR.
+- Configured CloudWatch logging.
+- Verified a live application deployment on AWS.
 
 ## Author
 
 **Yusuf Bashe**  
 DevOps Engineering Project
 
-GitHub: https://github.com/yusufbashe101
+[GitHub Profile](https://github.com/yusufbashe101)
