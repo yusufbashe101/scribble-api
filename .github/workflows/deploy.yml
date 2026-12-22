@@ -1,0 +1,18 @@
+name: Scribble API CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Test workflow
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Confirm workflow works
+        run: echo "Scribble API GitHub Actions is working!"
