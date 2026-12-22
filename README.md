@@ -5,6 +5,7 @@ A containerised REST API deployed on AWS using Docker, Amazon ECS Fargate, Amazo
 This project demonstrates the deployment of a Go application using Infrastructure as Code, containerisation and AWS cloud infrastructure.
 
 ## Architecture
+![AWS Architecture](architecture.png)
 
 ```mermaid
 flowchart TD
