@@ -5,14 +5,24 @@ on:
     branches:
       - main
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
-  test:
-    name: Test workflow
+  deploy:
+    name: Connect to AWS
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Confirm workflow works
-        run: echo "Scribble API GitHub Actions is working!"
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::981708386411:role/github-actions-scribble-api
+          aws-region: eu-west-1
+
+      - name: Verify AWS connection
+        run: aws sts get-caller-identity
