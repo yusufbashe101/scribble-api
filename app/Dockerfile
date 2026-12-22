@@ -16,7 +16,7 @@ WORKDIR /app
 
 COPY --from=builder /app/scribble .
 
-EXPOSE 80
+EXPOSE 8080
 
 USER 10001:10001
 

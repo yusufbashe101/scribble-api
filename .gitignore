@@ -6,3 +6,5 @@
 ecr-token.txt
 .env
 .aws/
+
+*.backup
