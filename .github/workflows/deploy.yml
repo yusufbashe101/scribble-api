@@ -34,3 +34,4 @@ jobs:
 
       - name: Verify AWS connection
         run: aws sts get-caller-identity
+
