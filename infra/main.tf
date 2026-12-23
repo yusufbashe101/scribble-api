@@ -2,11 +2,11 @@
 module "vpc" {
   source = "./modules/vpc"
 
-  vpc_cidr              = var.vpc_cidr
-  public_subnet_a_cidr  = var.public_subnet_a_cidr
-  public_subnet_b_cidr  = var.public_subnet_b_cidr
-  availability_zone_a   = var.availability_zone_a
-  availability_zone_b   = var.availability_zone_b
+  vpc_cidr             = var.vpc_cidr
+  public_subnet_a_cidr = var.public_subnet_a_cidr
+  public_subnet_b_cidr = var.public_subnet_b_cidr
+  availability_zone_a  = var.availability_zone_a
+  availability_zone_b  = var.availability_zone_b
 }
 
 module "iam" {

@@ -8,3 +8,5 @@ ecr-token.txt
 .aws/
 
 *.backup
+*.pem
+*.key
