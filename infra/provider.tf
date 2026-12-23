@@ -1,4 +1,11 @@
 terraform {
+  backend "s3" {
+    bucket       = "scribble-api-terraform-state-981708386411"
+    key          = "scribble-api/terraform.tfstate"
+    region       = "eu-west-1"
+    encrypt      = true
+  }
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -8,6 +15,5 @@ terraform {
 }
 
 provider "aws" {
-  region  = "eu-west-1"
-  profile = "scribble-terraform"
+  region = "eu-west-1"
 }
