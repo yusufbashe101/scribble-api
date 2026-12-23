@@ -11,31 +11,52 @@ A containerised REST API built with Go and deployed to AWS ECS Fargate using Doc
 - **Application:** Go, REST API
 - **Containerisation:** Docker
 - **AWS:** ECS Fargate, ECR, VPC, ALB, IAM, Route 53
-- **Infrastructure:** Terraform (modular architecture)
+- **Infrastructure:** Terraform
 - **CI/CD:** GitHub Actions, AWS OIDC
 - **Security:** HTTPS with AWS Certificate Manager
+- **Remote State:** Amazon S3
 
 ## Features
 
 - Create and retrieve notes through REST endpoints.
-- Automated Docker builds and deployments to ECS.
+- Automated Docker builds and ECS deployments.
+- Modular AWS infrastructure provisioned with Terraform.
 - Custom domain with HTTPS.
-- Infrastructure provisioned using Terraform.
+- Remote Terraform state management.
 
 ## Live Application
 
-**URL:** https://scribbleapi.online
+- **Application:** https://scribbleapi.online
+- **Health Check:** https://scribbleapi.online/health
 
-**Health check:** https://scribbleapi.online/health
+## Terraform Infrastructure
 
-## Terraform Modules
+Infrastructure is managed through reusable Terraform modules.
 
-- VPC
-- ALB
-- ECS
-- ECR
-- Route 53
-- IAM
+**Root configuration:**
+- `main.tf` – Connects the infrastructure modules.
+- `variables.tf` – Defines input variables.
+- `outputs.tf` – Exposes infrastructure outputs.
+- `provider.tf` – Configures AWS and the S3 backend.
+
+**Modules:** VPC, ALB, ECS, ECR, IAM and Route 53.
+
+## GitHub Actions & CI/CD
+
+**Application deployment (`deploy.yml`):**
+
+1. Builds the Docker image.
+2. Authenticates with AWS using OIDC.
+3. Pushes the image to ECR.
+4. Deploys the updated application to ECS.
+
+**Status:** Successfully tested.
+
+**Terraform workflow (`terraform.yml`):**
+
+Configured to format, initialise, validate, plan and apply infrastructure changes.
+
+**Status:** Configured; AWS OIDC authentication still requires troubleshooting.
 
 ## Project Structure
 
@@ -43,28 +64,27 @@ A containerised REST API built with Go and deployed to AWS ECS Fargate using Doc
 scribble-api/
 ├── app/
 ├── infra/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   ├── provider.tf
 │   └── modules/
 │       ├── vpc/
 │       ├── alb/
 │       ├── ecs/
 │       ├── ecr/
-│       ├── route53/
-│       └── iam/
+│       ├── iam/
+│       └── route53/
 └── .github/
     └── workflows/
+        ├── deploy.yml
+        └── terraform.yml
 ```
-
-## Deployment
-
-GitHub Actions automates the deployment process:
-
-1. Build Docker image.
-2. Authenticate with AWS using OIDC.
-3. Push image to Amazon ECR.
-4. Deploy updated container to ECS.
 
 ## Author
 
 **Yusuf Bashe** | DevOps Engineering Project
 
-[GitHub Profile](https://github.com/yusufbashe101)
+
+
+
