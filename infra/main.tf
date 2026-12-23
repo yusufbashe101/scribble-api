@@ -40,9 +40,9 @@ module "ecs" {
   aws_region            = var.aws_region
   target_group_arn      = module.alb.target_group_arn
 
-  public_subnet_ids = [
-    module.vpc.public_subnet_a_id,
-    module.vpc.public_subnet_b_id
+  private_subnet_ids = [
+    module.vpc.private_subnet_a_id,
+    module.vpc.private_subnet_b_id
   ]
 
   depends_on = [module.iam]
