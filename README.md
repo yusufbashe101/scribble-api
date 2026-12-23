@@ -6,59 +6,7 @@ A containerised REST API built with Go and deployed to AWS ECS Fargate using Doc
 
 ![Scribble API Architecture](architecture.png)
 
-## Tech Stack
-
-- **Application:** Go, REST API
-- **Containerisation:** Docker
-- **AWS:** ECS Fargate, ECR, VPC, ALB, IAM, Route 53
-- **Infrastructure:** Terraform
-- **CI/CD:** GitHub Actions, AWS OIDC
-- **Security:** HTTPS with AWS Certificate Manager
-- **Remote State:** Amazon S3
-
-## Features
-
-- Create and retrieve notes through REST endpoints.
-- Automated Docker builds and ECS deployments.
-- Modular AWS infrastructure provisioned with Terraform.
-- Custom domain with HTTPS.
-- Remote Terraform state management.
-
-## Live Application
-
-- **Application:** https://scribbleapi.online
-- **Health Check:** https://scribbleapi.online/health
-
-## Terraform Infrastructure
-
-Infrastructure is managed through reusable Terraform modules.
-
-**Root configuration:**
-- `main.tf` – Connects the infrastructure modules.
-- `variables.tf` – Defines input variables.
-- `outputs.tf` – Exposes infrastructure outputs.
-- `provider.tf` – Configures AWS and the S3 backend.
-
-**Modules:** VPC, ALB, ECS, ECR, IAM and Route 53.
-
-## GitHub Actions & CI/CD
-
-**Application deployment (`deploy.yml`):**
-
-1. Builds the Docker image.
-2. Authenticates with AWS using OIDC.
-3. Pushes the image to ECR.
-4. Deploys the updated application to ECS.
-
-**Status:** Successfully tested.
-
-**Terraform workflow (`terraform.yml`):**
-
-Configured to format, initialise, validate, plan and apply infrastructure changes.
-
-**Status:** Configured; AWS OIDC authentication still requires troubleshooting.
-
-## Project Structure
+## Repository Structure
 
 ```text
 scribble-api/
@@ -79,12 +27,130 @@ scribble-api/
     └── workflows/
         ├── deploy.yml
         └── terraform.yml
+        
+## Tech Stack
+
+- **Application:** Go, REST API
+- **Containerisation:** Docker
+- **Cloud:** AWS ECS Fargate, ECR, VPC, ALB, IAM, Route 53
+- **Infrastructure as Code:** Terraform
+- **Automation:** GitHub Actions, AWS OIDC
+- **Security:** AWS Certificate Manager, HTTPS
+- **State Management:** Amazon S3
+
+## Live Application
+
+- **API:** https://scribbleapi.online
+- **Health Check:** https://scribbleapi.online/health
+
+## Features
+
+- Create and retrieve notes through REST endpoints.
+- Docker containerisation with automated image builds.
+- ECS Fargate deployment with rolling updates.
+- Modular Terraform infrastructure.
+- Custom domain with HTTPS.
+- Remote Terraform state configuration using S3.
+
+## Getting Started
+
+### Prerequisites
+
+- Git
+- Docker Desktop
+- Terraform
+- AWS account and AWS CLI
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/yusufbashe101/scribble-api.git
+cd scribble-api
 ```
+
+## Local Development
+
+### Build the Docker Image
+
+```bash
+docker build -t scribble-api ./app
+```
+
+### Run the Container
+
+```bash
+docker run -p 8080:8080 scribble-api
+```
+
+### Check Application Health
+
+```bash
+curl http://localhost:8080/health
+```
+
+*Note: These local Docker commands assume the application uses port 8080 and the Dockerfile is located directly inside `app`. Adjust if your actual configuration differs.*
+
+## AWS Infrastructure & Terraform
+
+The AWS environment is provisioned using Terraform, with reusable modules to organise the infrastructure.
+
+### Root Configuration
+
+- `main.tf` – Connects the infrastructure modules.
+- `variables.tf` – Defines configurable input variables.
+- `outputs.tf` – Exposes infrastructure outputs.
+- `provider.tf` – Configures the AWS provider and S3 remote backend.
+
+### Infrastructure Modules
+
+- VPC – Networking and subnets.
+- ALB – Load balancing and traffic routing.
+- ECS – Fargate cluster and service.
+- ECR – Container image repository.
+- IAM – Roles and permissions.
+- Route 53 – Domain configuration.
+
+### Terraform Commands
+
+Run these commands from the `infra` directory:
+
+```bash
+terraform init
+terraform validate
+terraform plan
+terraform apply
+```
+
+Terraform is also configured to use an S3 backend for remote state management.
+
+## CI/CD & GitHub Actions
+
+GitHub Actions automates the application deployment process and provides a separate workflow for infrastructure changes.
+
+### Application Deployment – `deploy.yml`
+
+Triggered by pushes to the `main` branch.
+
+1. Checks out the repository.
+2. Builds the Docker image.
+3. Authenticates with AWS using OIDC.
+4. Pushes the image to Amazon ECR.
+5. Updates the ECS service with the latest application version.
+
+**Status:** Successfully tested.
+
+### Infrastructure Workflow – `terraform.yml`
+
+Designed to automate:
+
+1. Terraform initialisation.
+2. Formatting and validation.
+3. Infrastructure planning.
+4. Infrastructure deployment.
+
+**Status:** Workflow configured; AWS OIDC authentication troubleshooting remains outstanding.
+
 
 ## Author
 
 **Yusuf Bashe** | DevOps Engineering Project
-
-
-
-
