@@ -90,3 +90,6 @@ jobs:
           aws ecs wait services-stable \
             --cluster "$ECS_CLUSTER" \
             --services "$ECS_SERVICE"
+      - name: Post-deployment health check
+        run: |
+          curl --fail --retry 5 --retry-delay 10 --retry-connrefused https://scribbleapi.online/health
