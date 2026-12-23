@@ -27,7 +27,8 @@ scribble-api/
     └── workflows/
         ├── deploy.yml
         └── terraform.yml
-        
+```
+
 ## Tech Stack
 
 - **Application:** Go, REST API
@@ -40,8 +41,8 @@ scribble-api/
 
 ## Live Application
 
-- **API:** https://scribbleapi.online
-- **Health Check:** https://scribbleapi.online/health
+- **API:** [https://scribbleapi.online](https://scribbleapi.online)
+- **Health Check:** [https://scribbleapi.online/health](https://scribbleapi.online/health)
 
 ## Features
 
@@ -88,20 +89,18 @@ docker run -p 8080:8080 scribble-api
 curl http://localhost:8080/health
 ```
 
-*Note: These local Docker commands assume the application uses port 8080 and the Dockerfile is located directly inside `app`. Adjust if your actual configuration differs.*
-
 ## AWS Infrastructure & Terraform
 
-The AWS environment is provisioned using Terraform, with reusable modules to organise the infrastructure.
+The AWS environment is provisioned using reusable Terraform modules.
 
-### Root Configuration
+**Root configuration:**
 
 - `main.tf` – Connects the infrastructure modules.
-- `variables.tf` – Defines configurable input variables.
+- `variables.tf` – Defines input variables.
 - `outputs.tf` – Exposes infrastructure outputs.
-- `provider.tf` – Configures the AWS provider and S3 remote backend.
+- `provider.tf` – Configures AWS and the S3 backend.
 
-### Infrastructure Modules
+**Infrastructure modules:**
 
 - VPC – Networking and subnets.
 - ALB – Load balancing and traffic routing.
@@ -112,7 +111,7 @@ The AWS environment is provisioned using Terraform, with reusable modules to org
 
 ### Terraform Commands
 
-Run these commands from the `infra` directory:
+Run from the `infra` directory:
 
 ```bash
 terraform init
@@ -121,11 +120,9 @@ terraform plan
 terraform apply
 ```
 
-Terraform is also configured to use an S3 backend for remote state management.
+Terraform is configured to use Amazon S3 for remote state management.
 
 ## CI/CD & GitHub Actions
-
-GitHub Actions automates the application deployment process and provides a separate workflow for infrastructure changes.
 
 ### Application Deployment – `deploy.yml`
 
@@ -135,21 +132,20 @@ Triggered by pushes to the `main` branch.
 2. Builds the Docker image.
 3. Authenticates with AWS using OIDC.
 4. Pushes the image to Amazon ECR.
-5. Updates the ECS service with the latest application version.
+5. Deploys the updated application to ECS.
 
 **Status:** Successfully tested.
 
 ### Infrastructure Workflow – `terraform.yml`
 
-Designed to automate:
+Configured to automate:
 
 1. Terraform initialisation.
 2. Formatting and validation.
 3. Infrastructure planning.
 4. Infrastructure deployment.
 
-**Status:** Workflow configured; AWS OIDC authentication troubleshooting remains outstanding.
-
+**Status:** Configured; AWS OIDC authentication troubleshooting remains outstanding.
 
 ## Author
 
