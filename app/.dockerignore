@@ -1,0 +1,8 @@
+.git
+.github
+*.md
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+.terraform
