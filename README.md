@@ -42,7 +42,9 @@ scribble-api/
 ## Live Application
 
 - **API:** [https://scribbleapi.online](https://scribbleapi.online)
+<img width="1912" height="1021" alt="scribble api website" src="https://github.com/user-attachments/assets/b3d8266b-8814-4625-a732-902bb72136b2" />
 - **Health Check:** [https://scribbleapi.online/health](https://scribbleapi.online/health)
+<img width="375" height="196" alt="Screenshot 2026-12-23 140116" src="https://github.com/user-attachments/assets/085de794-e50c-41b5-9cc0-64d587ae65de" />
 
 ## Features
 
@@ -144,6 +146,8 @@ Configured to automate:
 2. Formatting and validation.
 3. Infrastructure planning.
 4. Infrastructure deployment.
+
+<img width="375" height="196" alt="Screenshot 2026-12-23 140116" src="https://github.com/user-attachments/assets/b84667e3-038b-4260-bdd2-917a1b242258" />
 
 **Status:** Configured; AWS OIDC authentication troubleshooting remains outstanding.
 
