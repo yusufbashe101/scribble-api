@@ -4,7 +4,8 @@ A containerised REST API built with Go and deployed to AWS ECS Fargate using Doc
 
 ## Architecture
 
-![Scribble API Architecture](architecture.png)
+<img width="1536" height="1024" alt="updated architecture" src="https://github.com/user-attachments/assets/72628836-9240-4ea5-987f-e408d11abb90" />
+
 
 ## Repository Structure
 
