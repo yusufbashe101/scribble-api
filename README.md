@@ -56,6 +56,17 @@ scribble-api/
 - Custom domain with HTTPS.
 - Remote Terraform state configuration using S3.
 
+### Docker Image Optimisation
+
+Optimised the Docker image by applying Go build optimisations, including binary stripping and path trimming, while retaining the multi-stage build and minimal `scratch` runtime.
+
+- Reduced image disk usage from **15.4 MB to 9.5 MB**.
+- Achieved a **38.3% reduction** in Docker image disk usage.
+- Reduced image content size from 5.57 MB to 2.86 MB.
+- Verified the optimised container runs successfully.
+- Passed application health checks through `/health`.
+- Updated the Dockerfile and pushed the changes to GitHub.
+
 ## Getting Started
 
 ### Prerequisites
@@ -111,6 +122,15 @@ The AWS environment is provisioned using reusable Terraform modules.
 - ECR – Container image repository.
 - IAM – Roles and permissions.
 - Route 53 – Domain configuration.
+
+### Terraform Remote State Locking
+
+Implemented native Terraform state locking through the Amazon S3 backend using Terraform's `use_lockfile` configuration.
+
+- Enabled native S3 state locking to prevent concurrent Terraform operations.
+- Configured the required S3 permissions for state and lock file management.
+- Updated the GitHub Actions IAM role to support remote state locking through AWS OIDC authentication.
+- Verified Terraform backend initialisation through GitHub Actions.
 
 ### Terraform Commands
 
