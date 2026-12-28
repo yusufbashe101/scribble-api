@@ -20,7 +20,7 @@ env:
 
 jobs:
   build:
-    name: Build Docker Image
+    name: Build and Scan Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -40,6 +40,16 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }} ./app
+
+      - name: Run Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
 
       - name: Save image details
         run: |
@@ -90,6 +100,7 @@ jobs:
           aws ecs wait services-stable \
             --cluster "$ECS_CLUSTER" \
             --services "$ECS_SERVICE"
+
       - name: Post-deployment health check
         run: |
           curl --fail --retry 5 --retry-delay 10 --retry-connrefused https://scribbleapi.online/health
