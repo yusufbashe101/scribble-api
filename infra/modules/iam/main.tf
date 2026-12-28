@@ -1,4 +1,4 @@
-
+```hcl
 resource "aws_iam_role" "ecs_execution" {
   name = "scribble-ecs-execution-role"
 
@@ -63,3 +63,4 @@ resource "aws_iam_role_policy_attachment" "github_ecs" {
   role       = aws_iam_role.github_actions.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonECS_FullAccess"
 }
+```

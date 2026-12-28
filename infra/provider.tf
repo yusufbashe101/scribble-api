@@ -1,9 +1,10 @@
 terraform {
   backend "s3" {
-    bucket  = "scribble-api-terraform-state-981708386411"
-    key     = "scribble-api/terraform.tfstate"
-    region  = "eu-west-1"
-    encrypt = true
+    bucket       = "scribble-api-terraform-state-981708386411"
+    key          = "scribble-api/terraform.tfstate"
+    region       = "eu-west-1"
+    encrypt      = true
+    use_lockfile = true
   }
 
   required_providers {
